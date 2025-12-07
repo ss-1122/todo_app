@@ -33,4 +33,9 @@ class TodosCommand {
   Future<void> toggle({required int rowId, required bool done}) async {
     await _repository.update(rowId: rowId, done: done);
   }
+
+  /// 指定したrowIdのTodoを削除する
+  Future<void> delete(int rowId) async {
+    await _repository.delete(rowId);
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:todo_app/extensions/context_extensions.dart';
 import 'package:todo_app/extensions/font_size_extensions.dart';
+import 'package:todo_app/extensions/spacing_extensions.dart';
 
 /// ベースダイアログウィジェット。
 class BaseDialog extends StatelessWidget {
@@ -19,9 +20,9 @@ class BaseDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 40),
+      insetPadding: EdgeInsets.symmetric(horizontal: context.spacing40),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(context.spacing16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -35,9 +36,9 @@ class BaseDialog extends StatelessWidget {
                 ),
               ),
             ),
-            const Gap(8),
+            Gap(context.spacing8),
             content,
-            const Gap(16),
+            Gap(context.spacing16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: actions,

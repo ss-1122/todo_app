@@ -50,4 +50,11 @@ class TodosRepository {
         ),
       );
   }
+
+  /// 指定したrowIdのレコードを削除する
+  Future<void> delete(int rowId) async {
+    await (db.delete(
+      db.todosTable,
+    )..where((tbl) => tbl.rowId.equals(rowId))).go();
+  }
 }

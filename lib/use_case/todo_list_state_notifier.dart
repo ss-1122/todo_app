@@ -51,4 +51,18 @@ class TodoListStateNotifier extends _$TodoListStateNotifier {
     ref.read(todosCommandProvider).deleteAll();
     state = AsyncValue.data(const TodoListState(todos: []));
   }
+
+  /// 指定したインデックスのTodoを削除する
+  Future<void> remove(int index) async {
+    final todos = state.requireValue.todos;
+    if (index < 0 || index >= todos.length) return;
+
+    final target = todos[index];
+    // ローカルDBのレコードを削除
+    await ref.read(todosCommandProvider).delete(target.rowId);
+
+    // 状態を更新
+    final updated = [...todos]..removeAt(index);
+    state = AsyncValue.data(TodoListState(todos: updated));
+  }
 }
