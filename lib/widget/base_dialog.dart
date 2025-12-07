@@ -20,9 +20,9 @@ class BaseDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      insetPadding: EdgeInsets.symmetric(horizontal: context.spacing40),
+      insetPadding: EdgeInsets.symmetric(horizontal: context.xLarge),
       child: Padding(
-        padding: EdgeInsets.all(context.spacing16),
+        padding: EdgeInsets.all(context.medium),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -31,14 +31,14 @@ class BaseDialog extends StatelessWidget {
               child: Text(
                 title ?? '',
                 style: TextStyle(
-                  fontSize: context.textTheme.fontSize18,
+                  fontSize: context.textTheme.medium,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            Gap(context.spacing8),
+            Gap(context.xSmall),
             content,
-            Gap(context.spacing16),
+            Gap(context.xLarge),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: actions,

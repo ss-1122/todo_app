@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 
 extension FontSizeExtensions on TextTheme {
-  double get fontSize12 => 12.0;
-  double get fontSize14 => 14.0;
-  double get fontSize16 => 16.0;
-  double get fontSize18 => 18.0;
-  double get fontSize20 => 20.0;
+  double get xSmall => 12.0;
+  double get small => 16.0;
+  double get medium => 20.0;
+  double get large => 24.0;
+  double get xLarge => 28.0;
 }

@@ -65,7 +65,7 @@ class TodoPage extends ConsumerWidget {
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: context.spacing4,
+                          horizontal: context.xxSmall,
                         ),
                         child: _TodoPageBody(todos: todos),
                       ),
@@ -81,7 +81,7 @@ class TodoPage extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text('ロードに失敗しました。自動で再試行中…'),
-              Gap(context.spacing20),
+              Gap(context.large),
               _PlatformActivityIndicator(),
             ],
           ),
@@ -123,7 +123,7 @@ class _TodoPageBody extends ConsumerWidget {
             final isSelected = selectedIndices.contains(index);
             return Column(
               children: [
-                if (index == 0) Gap(context.spacing8),
+                if (index == 0) Gap(context.xSmall),
                 _Todo(
                   todo: todo,
                   index: index,
@@ -150,7 +150,7 @@ class _EmptyBody extends StatelessWidget {
       child: Center(
         child: Text(
           'Todoがありません',
-          style: TextStyle(fontSize: context.textTheme.fontSize18),
+          style: TextStyle(fontSize: context.textTheme.medium),
         ),
       ),
     );
@@ -189,11 +189,11 @@ class _Todo extends ConsumerWidget {
         ),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.only(top: context.spacing12),
+            padding: EdgeInsets.only(top: context.small),
             child: Text(
               todo.contents,
               style: TextStyle(
-                fontSize: context.textTheme.fontSize16,
+                fontSize: context.textTheme.small,
                 decoration: todo.onCheck ? TextDecoration.lineThrough : null,
               ),
               maxLines: 1, // 1行だけ表示
@@ -328,37 +328,51 @@ class _TodoEnterDialogState extends State<_TodoEnterDialog> {
             autofocus: true,
             decoration: InputDecoration(
               hintText: 'Todoを入力してね',
-              hintStyle: TextStyle(fontSize: context.textTheme.fontSize14),
+              hintStyle: TextStyle(fontSize: context.textTheme.small),
             ),
           ),
           if (_hasEnterError) _EnterErrorText(),
         ],
       ),
       actions: [
-        TextButton(
-          child: Text(
-            'キャンセル',
-            style: TextStyle(
-              fontSize: context.textTheme.fontSize16,
-              color: context.colorScheme.defaultTextColor,
+        Expanded(
+          flex: 1,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.colorScheme.cancelButtonBackgroundColor,
+              foregroundColor: context.colorScheme.cancelButtonForegroundColor,
+              padding: EdgeInsets.symmetric(vertical: context.small),
+            ),
+            onPressed: () => context.pop(),
+            child: Text(
+              'キャンセル',
+              style: TextStyle(fontSize: context.textTheme.small),
             ),
           ),
-          onPressed: () => context.pop(),
         ),
-        TextButton(
-          child: Text(
-            '追加',
-            style: TextStyle(
-              fontSize: context.textTheme.fontSize16,
-              color: context.colorScheme.primary,
+        Gap(context.xSmall),
+        Expanded(
+          flex: 2,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.colorScheme.primary,
+              foregroundColor: context.colorScheme.deleteButtonForegroundColor,
+              padding: EdgeInsets.symmetric(vertical: context.small),
+            ),
+            onPressed: () {
+              final text = _controller.text.trim();
+              text.isEmpty
+                  ? setState(() => _hasEnterError = true)
+                  : context.pop(text);
+            },
+            child: Text(
+              '追加',
+              style: TextStyle(
+                fontSize: context.textTheme.small,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
-          onPressed: () {
-            final text = _controller.text.trim();
-            text.isEmpty
-                ? setState(() => _hasEnterError = true)
-                : context.pop(text);
-          },
         ),
       ],
     );
@@ -375,22 +389,24 @@ class _TodoRemoveDialog extends ConsumerWidget {
       content: Text(
         'Todoリストを一括削除します。\nよろしいですか？',
         style: TextStyle(
-          fontSize: context.textTheme.fontSize18,
+          fontSize: context.textTheme.medium,
           color: context.colorScheme.warningTextColor,
         ),
       ),
       actions: [
         TextButton(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
           child: Text(
             'やめておく',
-            style: TextStyle(fontSize: context.textTheme.fontSize16),
+            style: TextStyle(fontSize: context.textTheme.small),
           ),
           onPressed: () => context.pop(),
         ),
         TextButton(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
           child: Text(
             '削除する',
-            style: TextStyle(fontSize: context.textTheme.fontSize16),
+            style: TextStyle(fontSize: context.textTheme.small),
           ),
           onPressed: () {
             ref.read(todoListStateNotifierProvider.notifier).clear();
@@ -409,13 +425,13 @@ class _EnterErrorText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(top: context.spacing4),
+      padding: EdgeInsets.only(top: context.xxSmall),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
           '※未入力のTodoは追加できません！',
           style: TextStyle(
-            fontSize: context.textTheme.fontSize14,
+            fontSize: context.textTheme.small,
             color: context.colorScheme.warningTextColor,
           ),
         ),
@@ -432,65 +448,65 @@ class _DeleteModeSelectionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: context.colorScheme.dialogBackgroundColor,
-      insetPadding: EdgeInsets.symmetric(horizontal: context.spacing40),
+      insetPadding: EdgeInsets.symmetric(horizontal: context.xLarge),
       child: Padding(
-        padding: EdgeInsets.all(context.spacing20),
+        padding: EdgeInsets.all(context.large),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               '全削除するか、選択して削除するか選んでください。',
-              style: TextStyle(fontSize: context.textTheme.fontSize16),
+              style: TextStyle(fontSize: context.textTheme.small),
             ),
-            Gap(context.spacing20),
+            Gap(context.large),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.colorScheme.primary,
                 foregroundColor:
                     context.colorScheme.deleteButtonForegroundColor,
-                padding: EdgeInsets.symmetric(vertical: context.spacing12),
+                padding: EdgeInsets.symmetric(vertical: context.small),
               ),
               onPressed: () => context.pop(true),
               child: Text(
                 '選択して削除',
                 style: TextStyle(
-                  fontSize: context.textTheme.fontSize16,
+                  fontSize: context.textTheme.small,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            Gap(context.spacing8),
+            Gap(context.xSmall),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor:
                     context.colorScheme.deleteButtonBackgroundColor,
                 foregroundColor:
                     context.colorScheme.deleteButtonForegroundColor,
-                padding: EdgeInsets.symmetric(vertical: context.spacing12),
+                padding: EdgeInsets.symmetric(vertical: context.small),
               ),
               onPressed: () => context.pop(false),
               child: Text(
                 '全削除',
                 style: TextStyle(
-                  fontSize: context.textTheme.fontSize16,
+                  fontSize: context.textTheme.small,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            Gap(context.spacing8),
+            Gap(context.xSmall),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor:
                     context.colorScheme.cancelButtonBackgroundColor,
                 foregroundColor:
                     context.colorScheme.cancelButtonForegroundColor,
-                padding: EdgeInsets.symmetric(vertical: context.spacing12),
+                padding: EdgeInsets.symmetric(vertical: context.small),
               ),
               onPressed: () => context.pop(),
               child: Text(
                 'キャンセル',
-                style: TextStyle(fontSize: context.textTheme.fontSize16),
+                style: TextStyle(fontSize: context.textTheme.small),
               ),
             ),
           ],
@@ -510,7 +526,7 @@ class _DeleteSelectedButton extends ConsumerWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(context.spacing16),
+      padding: EdgeInsets.all(context.medium),
       decoration: BoxDecoration(
         color: context.colorScheme.dialogBackgroundColor,
         boxShadow: [
@@ -525,10 +541,10 @@ class _DeleteSelectedButton extends ConsumerWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: context.colorScheme.deleteButtonBackgroundColor,
           foregroundColor: context.colorScheme.deleteButtonForegroundColor,
-          padding: EdgeInsets.symmetric(vertical: context.spacing16),
+          padding: EdgeInsets.symmetric(vertical: context.medium),
           elevation: 2,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.spacing8),
+            borderRadius: BorderRadius.circular(context.xSmall),
           ),
         ),
         onPressed: () async {
@@ -558,7 +574,7 @@ class _DeleteSelectedButton extends ConsumerWidget {
         },
         child: Text(
           '選択したTodoを削除する (${selectedIndices.length}件)',
-          style: TextStyle(fontSize: context.textTheme.fontSize16),
+          style: TextStyle(fontSize: context.textTheme.small),
         ),
       ),
     );
@@ -577,27 +593,44 @@ class _ConfirmDeleteSelectedDialog extends StatelessWidget {
       content: Text(
         '選択した$count件のTodoを削除します。\nよろしいですか？',
         style: TextStyle(
-          fontSize: context.textTheme.fontSize18,
-          color: context.colorScheme.warningTextColor,
+          fontSize: context.textTheme.medium,
+          color: context.colorScheme.defaultTextColor,
         ),
       ),
       actions: [
-        TextButton(
-          child: Text(
-            'キャンセル',
-            style: TextStyle(fontSize: context.textTheme.fontSize16),
-          ),
-          onPressed: () => context.pop(false),
-        ),
-        TextButton(
-          child: Text(
-            '削除する',
-            style: TextStyle(
-              fontSize: context.textTheme.fontSize16,
-              color: context.colorScheme.error,
+        Expanded(
+          flex: 1,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.colorScheme.cancelButtonBackgroundColor,
+              foregroundColor: context.colorScheme.cancelButtonForegroundColor,
+              padding: EdgeInsets.symmetric(vertical: context.small),
+            ),
+            onPressed: () => context.pop(false),
+            child: Text(
+              'キャンセル',
+              style: TextStyle(fontSize: context.textTheme.small),
             ),
           ),
-          onPressed: () => context.pop(true),
+        ),
+        Gap(context.xSmall),
+        Expanded(
+          flex: 2,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.colorScheme.deleteButtonBackgroundColor,
+              foregroundColor: context.colorScheme.deleteButtonForegroundColor,
+              padding: EdgeInsets.symmetric(vertical: context.small),
+            ),
+            onPressed: () => context.pop(true),
+            child: Text(
+              '削除する',
+              style: TextStyle(
+                fontSize: context.textTheme.small,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
         ),
       ],
     );

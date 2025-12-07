@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
         textTheme: TextTheme(
           bodyMedium: TextStyle(
             color: context.colorScheme.defaultTextColor,
-            fontSize: context.textTheme.fontSize12,
+            fontSize: context.textTheme.xSmall,
           ),
         ),
         fontFamily: 'NotoSansJp',
